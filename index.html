@@ -1,0 +1,162 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Notifications · EvCentra CMS (prototype)</title>
+<style>
+:root{--bg:#f5f6f8;--ink:#161a22;--mut:#6b7280;--ln:#e5e7eb;--ac:#0b7a75;--acs:#e2f3f1;--ok:#157f3b;--okb:#e3f6e9;--er:#b42318;--erb:#fdeceb;--wa:#a15c07;--wab:#fdf1dc}
+*{box-sizing:border-box}body{margin:0;font:14px/1.5 "Segoe UI",system-ui,sans-serif;background:var(--bg);color:var(--ink);display:grid;grid-template-columns:216px 1fr;min-height:100vh}
+.sb{background:#fff;border-right:1px solid var(--ln);padding:16px 10px;position:sticky;top:0;height:100vh}.brand{display:block;font-size:17px;padding:4px 10px 14px}
+.sb a{display:block;padding:7px 10px;border-radius:8px;color:var(--mut);text-decoration:none}.sb a[href]{cursor:pointer}.sb a.on{background:var(--acs);color:var(--ac);font-weight:600}.sb small{display:block;padding:12px 10px 4px;color:#9aa1ad}
+.top{display:flex;justify-content:space-between;align-items:center;padding:10px 28px;background:#fff;border-bottom:1px solid var(--ln)}.top select{width:auto}
+main{min-width:0}.pg{display:none;padding:24px 28px;max-width:1180px}.pg.on{display:block}
+h1{font-size:22px;margin:0 0 4px}h3{margin:0 0 10px;font-size:15px}.sub,.mut{color:var(--mut)}.sub{margin:0 0 18px}
+.card{background:#fff;border:1px solid var(--ln);border-radius:12px;padding:16px}.g4{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}.g2{display:grid;grid-template-columns:1fr 1fr;gap:16px}.n{font-size:26px;font-weight:700}
+table{width:100%;border-collapse:collapse}th{text-align:left;font-weight:500;color:var(--mut);padding:8px 12px;border-bottom:1px solid var(--ln)}td{padding:10px 12px;border-bottom:1px solid #f0f1f4}tr.k{cursor:pointer}tr.k:hover td{background:#fafbfc}
+.chip{display:inline-block;padding:1px 8px;border-radius:99px;background:#eef0f3;font-size:12px;margin-right:4px}.ok{background:var(--okb);color:var(--ok)}.er{background:var(--erb);color:var(--er)}.wa{background:var(--wab);color:var(--wa)}.ac{background:var(--acs);color:var(--ac)}
+.btn{font:inherit;padding:7px 14px;border-radius:8px;border:1px solid var(--ln);background:#fff;cursor:pointer}.btn.p{background:var(--ac);border-color:var(--ac);color:#fff}
+input,select,textarea{font:inherit;padding:8px 10px;border:1px solid var(--ln);border-radius:8px;background:#fff;width:100%}textarea{min-height:120px;resize:vertical}label{display:block;margin:12px 0 4px;font-weight:500}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--ln);margin-bottom:16px}.tabs a{padding:8px 14px;cursor:pointer;color:var(--mut);border-bottom:2px solid transparent}.tabs a.on{color:var(--ac);border-color:var(--ac);font-weight:600}
+.tog{appearance:none;width:38px;height:22px;border-radius:99px;background:#cfd4dc;position:relative;cursor:pointer;padding:0;border:0;flex:none}.tog:checked{background:var(--ac)}.tog:after{content:"";position:absolute;top:2px;left:2px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.15s}.tog:checked:after{left:18px}
+.row{display:flex;justify-content:space-between;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid #f0f1f4}.bar{height:6px;background:#eceef2;border-radius:9px;overflow:hidden;width:110px}.bar i{display:block;height:100%;background:var(--ac)}
+.ban{background:var(--wab);border:1px solid #f1d9a8;border-radius:10px;padding:10px 14px;margin-bottom:14px;display:flex;justify-content:space-between;align-items:center}
+.dr{position:fixed;right:0;top:0;height:100%;width:400px;max-width:100%;background:#fff;border-left:1px solid var(--ln);padding:22px;transform:translateX(100%);transition:.2s;overflow:auto;box-shadow:-8px 0 24px #0001}.dr.on{transform:none}
+.tl div{border-left:2px solid var(--ln);padding:0 0 14px 14px;margin-left:5px;position:relative}.tl div:before{content:"";position:absolute;left:-6px;top:5px;width:10px;height:10px;border-radius:50%;background:var(--ac)}
+.ph{width:250px;margin:auto;border:8px solid #1b1f27;border-radius:30px;padding:36px 12px 60px;background:#e8ecf2}.msg{background:#fff;border-radius:14px;padding:10px 12px;box-shadow:0 2px 8px #0002;word-break:break-word}
+#toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:#161a22;color:#fff;padding:10px 18px;border-radius:10px;opacity:0;transition:.2s;pointer-events:none}#toast.on{opacity:1}
+.steps{display:flex;gap:8px;margin-bottom:16px}.steps span{padding:5px 12px;border-radius:99px;background:#eceef2;color:var(--mut)}.steps .on{background:var(--ac);color:#fff}
+.wz{display:grid;grid-template-columns:1fr 300px;gap:20px}.ck label{display:inline-flex;gap:6px;align-items:center;margin:4px 10px 4px 0;font-weight:400}.ck input{width:auto}
+.tp{display:grid;grid-template-columns:230px 1fr;gap:16px}.li a{display:block;padding:7px 10px;border-radius:8px;cursor:pointer}.li a.on{background:var(--acs);color:var(--ac)}.li small{display:block;padding:10px 10px 2px;color:#9aa1ad}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;margin-bottom:6px}.hd>div:last-child{display:flex;gap:8px}.num{width:90px}
+.pk{display:flex;flex-wrap:wrap;gap:4px;flex:1}.pk .chip{cursor:pointer;margin:0}.rr{display:flex;gap:8px;align-items:flex-start;padding:10px 0;border-bottom:1px solid #f0f1f4}.rr select{width:120px}
+@media(max-width:900px){body{grid-template-columns:1fr}.sb{display:none}.g4,.g2,.wz,.tp{grid-template-columns:1fr}}
+</style></head><body>
+<aside class="sb"><b class="brand">EvCentra</b><nav id="nav"></nav></aside>
+<main>
+<header class="top"><span id="crumb" class="mut"></span><select id="scope"><option>Acme · Org default</option><option>Acme · India</option><option>Acme · Delta CPO</option><option>Acme · Delta CPO · India</option></select></header>
+
+<section class="pg" id="overview"><h1>Overview</h1><p class="sub">Last 24 hours. What needs you first, then how delivery is doing.</p>
+<div class="card" style="margin-bottom:16px"><h3>Needs attention</h3>
+<div class="row"><span><b>MSG91 error rate is 6%</b> on SMS (India). 1,820 OTPs delayed by more than 30 seconds.</span><a class="btn" href="#settings">Switch provider</a></div>
+<div class="row"><span><b>Diwali charging offer</b> is failing on 3.8% of push sends (expired tokens).</span><a class="btn" href="#campaigns" onclick="cdv(0)">View failures</a></div>
+<div class="row"><span><b>wallet_low</b> WhatsApp template is still pending approval. Those messages are on hold.</span><a class="btn" href="#templates">Open template</a></div></div>
+<div class="g2"><div class="card"><h3>Live and upcoming campaigns</h3>
+<div class="row" style="cursor:pointer" onclick="location.hash='campaigns';cdv(0)"><span><b>Diwali charging offer</b><br><span class="mut">200/sec · about 14 min left</span></span><div class="bar"><i style="width:62%"></i></div></div>
+<div class="row"><span><b>Tariff change notice</b><br><span class="mut">Starts today 18:00 · 12.4k users</span></span><span class="chip wa">Scheduled</span></div></div>
+<div class="card"><h3>Channel health</h3><table><thead><tr><th>Channel</th><th>Sent</th><th>Delivered</th><th>Queued</th></tr></thead><tbody>
+<tr><td>SMS<br><span class="mut">MSG91</span></td><td>18,400</td><td><span class="chip wa">94.1%</span></td><td>1,820</td></tr>
+<tr><td>WhatsApp<br><span class="mut">Meta Cloud API</span></td><td>4,900</td><td><span class="chip ok">99.2%</span></td><td>0</td></tr>
+<tr><td>Email<br><span class="mut">Amazon SES</span></td><td>8,100</td><td><span class="chip ok">98.7%</span></td><td>0</td></tr>
+<tr><td>Push<br><span class="mut">FCM, APNs</span></td><td>15,200</td><td><span class="chip ok">96.5%</span></td><td>310</td></tr>
+<tr><td>In-app</td><td>1,610</td><td><span class="chip ok">100%</span></td><td>0</td></tr></tbody></table></div></div></section>
+
+<section class="pg" id="campaigns">
+<div id="cl"><div class="hd"><div><h1>Campaigns</h1><p class="sub">Bulk sends to your users, in one or more channels.</p></div><div><button class="btn p" onclick="wz(1)">New campaign</button></div></div>
+<div class="tabs" id="cf"></div><div class="card"><table><thead><tr><th>Name</th><th>Channels</th><th>Audience</th><th>Status</th><th>Sent</th></tr></thead><tbody id="ct"></tbody></table></div></div>
+<div id="cw" style="display:none"><h1>New campaign</h1><div class="steps" id="st"></div>
+<div class="wz"><div class="card">
+<div id="p1"><label>Campaign name</label><input id="cn" value="Weekend charging offer"><label>Who should get it?</label><div class="tabs" id="am"></div>
+<div id="a1"><div id="rules"></div><p><button class="btn" onclick="addR(0)">+ Add condition</button> <button class="btn" onclick="addR(1)">+ Exclude users</button></p><p class="mut">Pick several values in a condition to include any of them. Conditions are combined with AND.</p></div>
+<div id="a2" style="display:none"><input type="file"><p class="mut">Use a CSV of user ids, phone numbers or emails. Example: 2,310 rows, 2,269 matched, 41 not found.</p></div>
+<div id="a3" style="display:none"><select id="sg" onchange="pv()"><option>High-value drivers · 18,200</option><option>Dormant for 90 days · 36,900</option><option>Fleet operators · 1,240</option></select></div>
+<label>Channels</label><div class="ck" id="cc"></div></div>
+<div id="p2"><div class="tabs" id="ctab"></div><div id="ctw"><label>Title</label><input id="ctl" value="Weekend offer" oninput="pv()"></div><label>Message</label><textarea id="cb" oninput="CT[ac]=this.value;pv()"></textarea><p class="mut" id="cn2"></p></div>
+<div id="p3"><label>When</label><select id="cs"><option>Send now</option><option>Schedule for later</option></select><label>Date and time</label><input type="datetime-local"><label>Speed</label><select id="cp"><option>Gentle · 50 messages/sec</option><option>Normal · 200 messages/sec</option><option>Fast · 500 messages/sec</option></select><p class="mut">Respects quiet hours and opt-outs. Scheduled sends go out in each user's own timezone.</p></div>
+<div id="p4"><h3>Review</h3><div id="rv"></div><label>Test first</label><button class="btn" onclick="toast('Test sent to you')">Send a test to me</button></div>
+<div style="display:flex;justify-content:space-between;margin-top:20px"><button class="btn" id="bk">Back</button><span><button class="btn" onclick="sd()">Save draft</button> <button class="btn p" id="nx">Next</button></span></div></div>
+<div><div class="card" id="rp"></div><div class="ph" style="margin-top:14px"><div class="msg" id="pv"></div></div></div></div></div>
+<div id="cd" style="display:none"></div></section>
+
+<section class="pg" id="templates"><div class="tp"><div class="card li" id="tl"></div><div class="card"><div class="hd"><div><h1 id="te" style="font-size:18px"></h1><span class="chip ok">Published</span><span class="chip" id="tv"></span></div><div><button class="btn" onclick="toast('Draft saved')">Save draft</button><button class="btn p" onclick="pub()">Publish</button></div></div>
+<div class="tabs" id="tc"></div><div id="sj"><label>Subject</label><input id="tsj"></div><label>Message</label><textarea id="tb"></textarea>
+<p>Insert: <span id="vr"></span></p><h3>Preview</h3><div class="msg" id="tp" style="background:#f5f6f8;box-shadow:none"></div>
+<p class="mut" id="reg"></p><button class="btn" onclick="toast('Test sent to you')">Send test</button></div></div></section>
+
+<section class="pg" id="logs"><h1>Delivery logs</h1><p class="sub">Every message, with each provider attempt. Click a row for details.</p>
+<div style="display:grid;grid-template-columns:2fr 1fr 1fr 1fr;gap:10px;margin-bottom:12px"><input id="lq" placeholder="Search recipient or event"><select><option>Last 24 hours</option><option>Last 7 days</option><option>Custom range</option></select><select id="lc"><option>All channels</option></select><select id="ls"><option>All statuses</option><option>Delivered</option><option>Failed</option><option>Retrying</option></select></div>
+<div class="card"><table><thead><tr><th>Time</th><th>Event</th><th>Recipient</th><th>Channel</th><th>Provider</th><th>Status</th><th>Source</th></tr></thead><tbody id="lt"></tbody></table></div>
+<div class="dr" id="dr"></div></section>
+
+<section class="pg" id="settings"><h1>Notification settings</h1><p class="sub">Everything here applies to the scope selected above.</p><div id="sb"></div>
+<div class="tabs" id="stb"></div><div class="card" id="sp"></div></section>
+</main><div id="toast"></div>
+<script>
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const CH=['SMS','WhatsApp','Email','Push','In-app'],chips=a=>a.map(c=>`<span class="chip">${c}</span>`).join('');
+const st=s=>`<span class="chip ${{Delivered:'ok',Completed:'ok',Running:'ac',Failed:'er',Retrying:'wa',Scheduled:'wa',Sent:'ac'}[s]||''}">${s}</span>`;
+const toast=m=>{const t=$('#toast');t.textContent=m;t.classList.add('on');setTimeout(()=>t.classList.remove('on'),2200)};
+const pages=[['overview','Overview'],['campaigns','Campaigns'],['templates','Templates'],['logs','Delivery logs'],['settings','Settings']];
+$('#nav').innerHTML='<small>Charging</small><a>Stations</a><a>Sessions</a><small>Notifications</small>'+pages.map(p=>`<a href="#${p[0]}" data-p="${p[0]}">${p[1]}</a>`).join('');
+const route=()=>{const p=(location.hash||'#overview').slice(1);$$('.pg').forEach(e=>e.classList.toggle('on',e.id==p));$$('[data-p]').forEach(a=>a.classList.toggle('on',a.dataset.p==p));$('#crumb').textContent='Notifications / '+pages.find(x=>x[0]==p)[1]};
+addEventListener('hashchange',route);
+// Campaigns
+const TOT=184200,FR={SMS:.94,WhatsApp:.46,Email:.58,Push:.71,'In-app':.71};
+const STT=[['Maharashtra',.14,['Mumbai','Pune','Nagpur']],['Delhi NCR',.18,['New Delhi','Gurugram','Noida']],['Karnataka',.12,['Bengaluru','Mysuru']],['Tamil Nadu',.1,['Chennai','Coimbatore']],['Gujarat',.08,['Ahmedabad','Surat']],['Telangana',.07,['Hyderabad']]];
+const FD={State:STT.map(x=>[x[0],x[1]]),City:STT.flatMap(x=>x[2].map(c=>[c,x[1]/x[2].length])),Platform:[['Android',.72],['iOS',.28]],App:[['Driver app',.8],['Host app',.2]],CPO:[['Delta',.4],['Volt',.35],['Zeno',.25]],Activity:[['Active in 7 days',.45],['Active in 30 days',.7],['Inactive 90+ days',.2]]};
+const DEF='Hi {{name}}, charge this weekend and get 20% off at any station near you.';
+let R=[{x:0,f:'State',v:['Delhi NCR','Karnataka']}],AM=0,CT={},ac='Push',step=1,cur,cf='All';
+let C=[['Diwali charging offer',['Push','In-app'],'Delhi NCR, Karnataka · 118k','Running',62],['Monthly CPO earnings',['Email'],'CPO admins · 38','Completed',100],['Tariff change notice',['SMS','WhatsApp'],'Delhi users · 12.4k','Scheduled',0],['App update 4.2',['Push'],'Android users · 48k','Draft',0]];
+const sh=r=>Math.min(1,r.v.reduce((a,n)=>a+FD[r.f].find(o=>o[0]==n)[1],0));
+function aud(){if(AM==1)return 2269;if(AM==2)return +$('#sg').value.split('· ')[1].replace(',','');
+const u=R.filter(r=>r.v.length),city=u.some(r=>!r.x&&r.f=='City'),k=x=>u.filter(r=>r.x==x&&!(r.f=='State'&&city&&!x)).reduce((a,r)=>a*sh(r),1);
+return Math.round(TOT*k(0)*(1-(u.some(r=>r.x)?k(1):0)))}
+const sel=()=>$$('#cc input:checked').map(i=>i.value);
+const ad=()=>AM==1?'Uploaded list':AM==2?$('#sg').value.split(' ·')[0]:(R.filter(r=>r.v.length).map(r=>(r.x?'Not ':'')+r.f+': '+r.v.join(', ')).join(' · ')||'All users');
+function rr(){$('#rules').innerHTML=R.map((r,i)=>`<div class="rr"><span class="chip ${r.x?'er':'ok'}">${r.x?'Exclude':'Include'}</span><select onchange="R[${i}].f=this.value;R[${i}].v=[];rr()">${Object.keys(FD).map(f=>`<option ${f==r.f?'selected':''}>${f}</option>`).join('')}</select><div class="pk">${FD[r.f].map(o=>`<span class="chip ${r.v.includes(o[0])?'ac':''}" onclick="tv(${i},this.textContent)">${o[0]}</span>`).join('')}</div><button class="btn" onclick="R.splice(${i},1);rr()">✕</button></div>`).join('')||'<p class="mut">No conditions: everyone is included.</p>';pv()}
+const tv=(i,n)=>{const v=R[i].v;v.includes(n)?v.splice(v.indexOf(n),1):v.push(n);rr()};
+const addR=x=>{R.push({x,f:x?'Activity':'City',v:[]});rr()};
+function cp(){const ch=sel();if(ch.length&&!ch.includes(ac))ac=ch[0];$('#ctab').innerHTML=ch.map(c=>`<a class="${c==ac?'on':''}" onclick="ac='${c}';cp()">${c}</a>`).join('');
+$('#ctw').style.display=ac=='SMS'||ac=='WhatsApp'?'none':'';$('#cb').value=CT[ac]??DEF;$('#cn2').textContent=ac=='WhatsApp'?'WhatsApp only sends approved templates. Using: weekend_offer (Approved).':ac=='SMS'?'India: this text must match your DLT-registered template.':'';pv()}
+function pv(){const ch=sel(),n=aud();CT[ac]=CT[ac]??DEF;
+$('#pv').innerHTML=(ac=='SMS'||ac=='WhatsApp'?'':`<b>${$('#ctl').value}</b><br>`)+CT[ac].replace(/{{name}}/g,'Aarav');
+$('#rp').innerHTML=`<div class="mut">Estimated audience</div><div class="n">≈ ${n.toLocaleString()}</div><p class="mut">users · ${(n/TOT*100).toFixed(1)}% of all users</p>${ch.map(c=>`<div class="row"><span>${c}</span><b>${Math.round(n*FR[c]).toLocaleString()}</b></div>`).join('')}<p class="mut">Per channel: users with a valid contact who have not opted out. Refreshed 2 min ago. The exact count is locked at launch.</p>`;
+$('#rv').innerHTML=`<div class="row"><span>Name</span><b>${$('#cn').value}</b></div><div class="row"><span>Audience</span><b style="text-align:right">${ad()}<br>≈ ${n.toLocaleString()} users</b></div><div class="row"><span>Channels</span><span>${chips(ch)}</span></div><div class="row"><span>When</span><b>${$('#cs').value}</b></div><div class="row"><span>Speed</span><b>${$('#cp').value}</b></div>`}
+function wz(n){step=n;$('#cl').style.display=n?'none':'';$('#cd').style.display='none';$('#cw').style.display=n?'':'none';if(!n)return;
+$('#st').innerHTML=['Audience','Content','Schedule','Review'].map((s,i)=>`<span class="${i+1==n?'on':''}">${i+1}. ${s}</span>`).join('');[1,2,3,4].forEach(i=>$('#p'+i).style.display=i==n?'':'none');
+$('#nx').textContent=n==4?'Launch to '+aud().toLocaleString()+' users':'Next';if(n==2)cp();pv()}
+const add=s=>{C.unshift([$('#cn').value,sel(),ad()+' · '+(aud()/1000).toFixed(1)+'k',s,0]);cf='All';rc();wz(0)};
+const sd=()=>{add('Draft');toast('Draft saved')};
+$('#nx').onclick=()=>{if(step<4)return wz(step+1);if(!confirm('Launch to about '+aud().toLocaleString()+' users?'))return;add($('#cs').value=='Send now'?'Running':'Scheduled');toast('Campaign launched')};
+$('#bk').onclick=()=>step>1?wz(step-1):wz(0);$('#cw').onchange=pv;
+$('#am').innerHTML=['Build with filters','Upload a list','Saved segment'].map((m,i)=>`<a class="${i?'':'on'}" onclick="AM=${i};$$('#am a').forEach((a,j)=>a.classList.toggle('on',j==${i}));[1,2,3].forEach(j=>$('#a'+j).style.display=j==${i+1}?'':'none');pv()">${m}</a>`).join('');
+$('#cc').innerHTML=CH.map(c=>`<label><input type="checkbox" value="${c}" ${c=='Push'?'checked':''}>${c}</label>`).join('');
+const rc=()=>{$('#cf').innerHTML=['All','Running','Scheduled','Draft','Completed'].map(s=>`<a class="${s==cf?'on':''}" onclick="cf='${s}';rc()">${s}</a>`).join('');
+$('#ct').innerHTML=C.map((c,i)=>[c,i]).filter(([c])=>cf=='All'||c[3]==cf).map(([c,i])=>`<tr class="k" onclick="cdv(${i})"><td><b>${c[0]}</b></td><td>${chips(c[1])}</td><td>${c[2]}</td><td>${st(c[3])}</td><td><div class="bar"><i style="width:${c[4]}%"></i></div></td></tr>`).join('')};
+const NM=['Aarav Mehta','Riya Shah','Kabir Nair','Ananya Rao','Vihaan Gill','Ishita Das','Rohan Iyer','Meera Joshi'],CI=['New Delhi','Bengaluru','Gurugram','Mysuru','Noida'],LS=['Delivered','Delivered','Delivered','Failed','Delivered','Retrying','Delivered','Skipped'],RS={Failed:'Token invalid (410)',Retrying:'Provider timeout, retry 2 of 3',Skipped:'Opted out of marketing'};
+function crow(c){const q=($('#cq')||{value:''}).value.toLowerCase(),s=($('#cx')||{value:'All'}).value;
+return Array.from({length:25},(_,k)=>{const x=LS[k%8];return [NM[k%8],'+91 98•••• '+(1000+k*37),CI[k%5],c[1][k%c[1].length],x,'10:'+String(10+(k>>1)).padStart(2,'0')+':'+String(k*7%60).padStart(2,'0'),RS[x]||'']}).filter(r=>(s=='All'||r[4]==s)&&(r[0]+r[1]).toLowerCase().includes(q)).map(r=>`<tr><td>${r[0]}<br><span class="mut">${r[1]} · ${r[2]}</span></td><td>${r[3]}</td><td>${st(r[4])}</td><td>${r[5]}</td><td class="mut">${r[6]}</td></tr>`).join('')||'<tr><td colspan="5" class="mut">No recipients match.</td></tr>'}
+function cdv(i){const c=C[i];cur=c;$('#cl').style.display='none';$('#cw').style.display='none';$('#cd').style.display='';
+$('#cd').innerHTML=`<button class="btn" onclick="wz(0)">← All campaigns</button><div class="hd" style="margin-top:12px"><div><h1>${c[0]}</h1>${st(c[3])} ${chips(c[1])}<span class="mut">${c[2]}</span></div><div><button class="btn" onclick="toast('Campaign paused')">Pause</button><button class="btn" onclick="toast('Export started')">Export log (CSV)</button></div></div>
+<div class="g4" style="margin-top:14px"><div class="card"><div class="mut">Targeted</div><div class="n">184,200</div></div><div class="card"><div class="mut">Delivered</div><div class="n">113,900</div><span class="chip ok">96.2% of sent</span></div><div class="card"><div class="mut">Failed</div><div class="n">4,500</div><span class="chip er">3.8%</span></div><div class="card"><div class="mut">Skipped</div><div class="n">11,800</div><span class="chip">opted out or no contact</span></div></div>
+<div class="g2"><div class="card"><h3>Progress</h3><div class="bar" style="width:100%"><i style="width:${c[4]}%"></i></div><p class="mut">${c[4]}% sent · 200 messages/sec · about 14 minutes left</p></div><div class="card"><h3>Why messages failed</h3>${[['Expired or invalid push token',41],['Provider timeout',33],['Invalid phone number',14],['Opted out during the send',12]].map(f=>`<div class="row"><span>${f[0]}</span><b>${f[1]}%</b></div>`).join('')}<button class="btn" style="margin-top:10px" onclick="toast('Retrying failed messages')">Retry failed</button></div></div>
+<div class="card" style="margin-top:16px"><div class="hd"><h3>Every recipient</h3><span class="mut">Showing 25 of 184,200</span></div><div style="display:grid;grid-template-columns:2fr 1fr;gap:10px;margin-bottom:10px"><input id="cq" placeholder="Search name or phone" oninput="$('#cb2').innerHTML=crow(cur)"><select id="cx" onchange="$('#cb2').innerHTML=crow(cur)"><option>All</option><option>Delivered</option><option>Failed</option><option>Retrying</option><option>Skipped</option></select></div><table><thead><tr><th>User</th><th>Channel</th><th>Status</th><th>Time</th><th>Reason</th></tr></thead><tbody id="cb2">${crow(c)}</tbody></table><div style="display:flex;justify-content:space-between;margin-top:10px"><button class="btn" disabled>Previous</button><button class="btn" onclick="toast('Next 25 recipients')">Next</button></div></div>`}
+rr();rc();
+// Templates
+const EV=[['Charging','session.started'],['Charging','session.completed'],['Charging','charger.fault'],['Billing','payment.success'],['Billing','wallet.low'],['Account','otp.login']];
+const T={'session.completed|SMS':'Hi {{name}}, your session at {{station}} ended. {{kwh}} kWh, ₹{{amount}}. Thanks for charging with us.','session.completed|Email':'Hi {{name}},\n\nYour charging session at {{station}} is complete.\nEnergy: {{kwh}} kWh\nAmount: ₹{{amount}}','session.completed|Push':'Session complete: {{kwh}} kWh, ₹{{amount}}','session.completed|WhatsApp':'Hi {{name}}, your session at {{station}} is complete. Amount: ₹{{amount}}.'};
+let ce=EV[1][1],cch='SMS';const SM={name:'Aarav',station:'Sector 18 Hub',kwh:'18.4',amount:'312'};
+$('#tl').innerHTML=EV.map((e,i)=>(i==0||EV[i-1][0]!=e[0]?`<small>${e[0]}</small>`:'')+`<a data-e="${e[1]}">${e[1]}</a>`).join('');
+$('#vr').innerHTML=Object.keys(SM).map(v=>`<button class="btn" style="padding:2px 8px;margin-right:4px" onclick="$('#tb').value+='{{${v}}}';tp()">${v}</button>`).join('');
+function tp(){T[ce+'|'+cch]=$('#tb').value;$('#tp').innerText=$('#tb').value.replace(/{{(\w+)}}/g,(m,k)=>SM[k]||m)||'Nothing here yet.'}
+function te(){$('#te').textContent=ce;$('#tv').textContent='v3';$$('#tl a').forEach(a=>a.classList.toggle('on',a.dataset.e==ce));
+$('#tc').innerHTML=CH.map(c=>`<a class="${c==cch?'on':''}" data-c="${c}">${c}</a>`).join('');$('#sj').style.display=cch=='Email'?'':'none';$('#tsj').value='Your charging session is complete';
+$('#tb').value=T[ce+'|'+cch]||'';$('#reg').textContent=cch=='SMS'?'India: DLT template id 1107168… registered':cch=='WhatsApp'?'Meta template status: Approved':'';tp()}
+$('#tl').onclick=e=>{if(e.target.dataset.e){ce=e.target.dataset.e;te()}};$('#tc').onclick=e=>{if(e.target.dataset.c){cch=e.target.dataset.c;te()}};$('#tb').oninput=tp;
+const pub=()=>{$('#tv').textContent='v4';toast('Published')};te();
+// Logs
+const L=[['10:42','session.completed','+91 98•••• 4521','SMS','MSG91','Delivered','Sent 10:42:01 · Delivered 10:42:04'],['10:41','otp.login','+91 99•••• 1180','SMS','MSG91','Retrying','Attempt 1 MSG91 timeout · Retry in 10s (attempt 2 of 3)'],['10:39','payment.success','aarav@mail.com','Email','SES','Delivered','Sent 10:39:11 · Delivered 10:39:14 · Opened 10:52'],['10:36','charger.fault','ops@delta.in','Email','SES','Failed','Hard bounce: mailbox does not exist · Not retried · Address suppressed'],['10:30','wallet.low','+91 98•••• 7710','WhatsApp','Meta Cloud','Delivered','Sent 10:30:00 · Delivered 10:30:03 · Read 10:31'],['10:22','session.started','Aarav · Pixel 8','Push','FCM','Delivered','Sent 10:22:08 · Delivered 10:22:09'],['10:15','otp.login','+91 97•••• 3302','SMS','MSG91 → Twilio','Delivered','Attempt 1 MSG91: 503 · Failover to Twilio · Delivered 10:15:07'],['10:02','wallet.low','Riya · iPhone 15','Push','APNs','Failed','Token invalid (410) · Device marked invalid']];
+$('#lc').innerHTML+=CH.map(c=>`<option>${c}</option>`).join('');
+function rl(){const q=$('#lq').value.toLowerCase(),c=$('#lc').value,s=$('#ls').value;$('#lt').innerHTML=L.map((r,i)=>[r,i]).filter(([r])=>(c.startsWith('All')||r[3]==c)&&(s.startsWith('All')||r[5]==s)&&(r[1]+r[2]).toLowerCase().includes(q)).map(([r,i])=>`<tr class="k" onclick="dr(${i})"><td>${r[0]}</td><td>${r[1]}</td><td>${r[2]}</td><td>${r[3]}</td><td>${r[4]}</td><td>${st(r[5])}</td><td>${i%3==2?'<a href="#campaigns" onclick="cdv(0)">Diwali offer</a>':'Event'}</td></tr>`).join('')||'<tr><td colspan="7" class="mut">No messages match these filters.</td></tr>'}
+function dr(i){const r=L[i];$('#dr').innerHTML=`<button class="btn" onclick="$('#dr').classList.remove('on')">Close</button><h3 style="margin-top:16px">${r[1]}</h3><p>${st(r[5])} ${r[3]} to ${r[2]}</p><div class="tl"><div><b>Event received</b><br><span class="mut">Scope: Acme · India</span></div><div><b>Template v3 rendered</b></div><div><b>${r[4]}</b><br><span class="mut">${r[6]}</span></div></div><button class="btn" onclick="toast('Message re-queued')">Retry now</button>`;$('#dr').classList.add('on')}
+['#lq','#lc','#ls'].forEach(s=>$(s).oninput=rl);rl();
+// Settings
+const SS=['Channels','Providers','Events','Retries & rules'];let sc=0;
+const tg=(on=1)=>`<input type="checkbox" class="tog" ${on?'checked':''} onchange="toast('Saved')">`;
+const num=(l,v,u)=>`<label>${l}</label><div style="display:flex;gap:8px;align-items:center"><input class="num" value="${v}"> <span class="mut">${u}</span></div>`;
+const rt=(t,v)=>`<div><h3>${t}</h3>${num('Max attempts',v[0],'total, including failover')}${num('First retry after',v[1],'seconds')}${num('Backoff',v[2],'× each time')}${num('Longest wait',v[3],'seconds')}${num('Give up after',v[4],'')}</div>`;
+const PV={SMS:[['MSG91',['Auth key*','Sender ID*','DLT entity ID*']],['Twilio',['Account SID*','Auth token*','From number*']],['Gupshup',['API key*','Sender ID*']]],WhatsApp:[['Meta Cloud API',['Phone number ID*','Access token*','Business account ID*']],['Gupshup WhatsApp',['API key*','App name*']]],Email:[['Amazon SES',['Access key*','Secret key*','Region*','From address*']],['SendGrid',['API key*','From address*']],['SMTP',['Host*','Port*','Username*','Password*','From address*']]],'Push · Android':[['Firebase FCM',['Project ID*','Service account JSON*']]],'Push · iOS':[['Apple APNs',['Team ID*','Key ID*','Bundle ID*','.p8 key*']],['Firebase FCM',['Project ID*','Service account JSON*']]]};
+const SV={MSG91:1,Twilio:1,'Amazon SES':1,'Meta Cloud API':1,'Firebase FCM':1,'Apple APNs':1},AC={SMS:'MSG91',WhatsApp:'Meta Cloud API',Email:'Amazon SES','Push · Android':'Firebase FCM','Push · iOS':'Apple APNs'},OP={};
+const PN=[['Channels',()=>CH.map(c=>`<div class="row"><div><b>${c}</b><br><span class="mut">${{SMS:'MSG91, fallback Twilio',WhatsApp:'Meta Cloud API',Email:'Amazon SES',Push:'FCM + APNs',['In-app']:'Notification centre in the app'}[c]}</span></div>${tg(c!='WhatsApp'||$('#scope').selectedIndex<2)}</div>`).join('')],
+['Providers',()=>`<p class="mut">Providers are built into the platform. Save settings for the ones you use, then choose one to be active per channel.</p>`+Object.entries(PV).map(([ch,ps])=>`<h3 style="margin-top:18px">${ch}</h3>`+ps.map(([p,f])=>`<div class="row" style="flex-wrap:wrap"><div><b>${p}</b> ${AC[ch]==p?'<span class="chip ok">Active</span>':SV[p]?'<span class="chip">Saved</span>':'<span class="chip wa">Not set up</span>'}</div><div><button class="btn" data-k="${ch+p}" onclick="OP[this.dataset.k]=!OP[this.dataset.k];rs()">${OP[ch+p]?'Close':SV[p]?'Edit settings':'Set up'}</button> ${SV[p]&&AC[ch]!=p?`<button class="btn p" onclick="AC['${ch}']='${p}';rs();toast('${p} is now active for ${ch}')">Make active</button>`:''}</div>${OP[ch+p]?`<div style="width:100%" class="g2">${f.map(x=>`<div><label>${x}</label><input type="${/key|token|secret|password|JSON|p8/i.test(x)?'password':'text'}" value="${SV[p]?'••••••••':''}"></div>`).join('')}<div style="grid-column:1/-1"><button class="btn p" onclick="SV['${p}']=1;rs();toast('${p} settings saved')">Save settings</button> <button class="btn" onclick="toast('${p}: connection OK')">Test connection</button></div></div>`:''}</div>`).join('')).join('')],
+['Events',()=>`<table><thead><tr><th>Event</th>${CH.map(c=>`<th>${c}</th>`).join('')}</tr></thead><tbody>${EV.map(e=>`<tr><td><b>${e[1]}</b><br><span class="mut">${e[0]}</span></td>${CH.map((c,i)=>`<td>${tg(i<4&&e[1]!='otp.login'||i==0)}</td>`).join('')}</tr>`).join('')}</tbody></table>`],
+['Retries & rules',()=>`<div class="g2">${rt('Normal notifications',[3,10,2,600,'1 hour'])}${rt('Bulk campaigns',[2,60,2,1800,'6 hours'])}</div><hr style="border:0;border-top:1px solid var(--ln);margin:18px 0"><div class="g2"><div><h3>Quiet hours</h3>${num('From','22:00','')}${num('Until','07:00','')}<p class="mut">Critical messages like OTP ignore quiet hours.</p></div><div><h3>Limits</h3>${num('Max marketing messages per user','3','per day')}${num('Forget unused push tokens after','60','days')}</div></div><p><button class="btn p" onclick="toast('Settings saved')">Save changes</button></p>`]];
+function rs(){$('#stb').innerHTML=SS.map((s,i)=>`<a class="${i==sc?'on':''}" onclick="sc=${i};rs()">${s}</a>`).join('');$('#sp').innerHTML=PN[sc][1]();
+const i=$('#scope').selectedIndex;$('#sb').innerHTML=i?`<div class="ban"><span>${window.ov&&ov[i]?'Overridden for <b>'+$('#scope').value+'</b>.':'Inheriting from <b>Acme · Org default</b>.'}</span><button class="btn" onclick="(window.ov=window.ov||{})[${i}]=!(window.ov||{})[${i}];rs();toast('Updated')">${window.ov&&ov[i]?'Reset to inherited':'Override here'}</button></div>`:''}
+$('#scope').onchange=rs;rs();route();
+</script></body></html>
